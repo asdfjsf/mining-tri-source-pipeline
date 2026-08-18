@@ -70,10 +70,11 @@ Counters are reported at the end of every run (`dedup_stats` in the ingest summa
 
 ## 5. Volume & window
 
-* Config: `config/sources.yaml` → `run.window_days: 30`, `run.price_history_days: 90`, `run.max_records_per_source: 400`.
-* News: mining.com RSS paginated back ~30 days (4 pages × 36), full text fetched for up to 260 items.
-* Policy: regcc.cn 3 categories × up to 3 list pages each; mnr.gov.cn up to 6 list pages, filtered by mineral keywords. Policy publishing is low-frequency by nature — a corporate/government official site does not emit 200 policy items in 30 days; we therefore collect deep history rather than padding with junk, and state counts honestly in `README.md`.
-* Price: ~90 trading days × 6 series ≈ 500+ bars, giving `/query` enough depth for "近7天走势" style questions.
+* Config: `config/sources.yaml` → `run.window_days: 30`, `run.price_history_days: 90`, `run.max_records_per_source: 1500`.
+* News: mining.com RSS paginated back ~30 days (8 pages × 36), full text fetched via trafilatura for up to 260 items → **222 unique** after dedup (66 near-dup reposts dropped).
+* Policy: regcc.cn 3 categories × up to 3 list pages each; mnr.gov.cn up to 6 list pages, filtered by mineral keywords → **61 records**. Policy publishing is low-frequency by nature — a corporate/government official site does not emit 200 policy items in 30 days; we therefore collect deep history rather than padding with junk, and state counts honestly in `README.md`.
+* Price: eastmoney kline (primary) with automatic **Sina futures fallback** when the primary is rate-limited/blocked → **1430 bars** across 8 series (LME Cu/Zn/Ni delayed composite; SHFE Cu/Zn/Ni; GFEX lithium carbonate; DCE iron ore), giving `/query` enough depth for "近7天走势" style questions.
+* **Total in store: 1713 records** (news 222 / policy 61 / price 1430).
 
 ## 6. Embeddings & index
 

@@ -8,7 +8,6 @@ from __future__ import annotations
 import logging
 import time
 from dataclasses import asdict
-from pathlib import Path
 
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
@@ -80,7 +79,7 @@ def query(req: QueryRequest) -> QueryResponse:
     results = search(store, req.question, intent, top_k=req.top_k)
 
     price_rows = None
-    if intent.commodity and intent.source in (None, "price"):
+    if intent.source == "price":
         price_rows = fetch_price_series(store, intent)
         if intent.days:
             from serve.intent import window_start_ts

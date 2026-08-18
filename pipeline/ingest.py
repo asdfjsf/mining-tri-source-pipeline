@@ -66,11 +66,13 @@ def _dedup_and_store(all_records: list[Record], cfg: dict, tag: str) -> dict:
     kept: list[Record] = []
     for rec in all_records:
         rec.ensure_id()
-        # price bars are unique by (series, date) — skip fuzzy layer (see dedup.py docs)
         if rec.source == "price":
-            is_dup, reason = index.is_duplicate(rec.url + "|" + rec.meta.get("date", ""), rec.title)
-        else:
-            is_dup, reason = index.is_duplicate(rec.url, (rec.title + "\n" + rec.content)[:4000])
+            # Price bars are keyed exactly by (series, date); identical closes
+            # produce identical titles, so text-based dedup layers would
+            # false-positive. Idempotency is guaranteed by the deterministic id.
+            kept.append(rec)
+            continue
+        is_dup, reason = index.is_duplicate(rec.url, (rec.title + "\n" + rec.content)[:4000])
         if is_dup:
             log.debug("[ingest] dropped dup (%s): %s", reason, rec.title[:60])
             continue
@@ -81,7 +83,7 @@ def _dedup_and_store(all_records: list[Record], cfg: dict, tag: str) -> dict:
     for rec in kept:
         by_kind.setdefault(rec.source, []).append(rec)
     capped: list[Record] = []
-    for kind, recs in by_kind.items():
+    for recs in by_kind.values():
         capped.extend(recs[:max_per_source])
 
     # --- archive raw ---

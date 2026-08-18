@@ -9,7 +9,7 @@ structured extraction" — that is handled by :func:`trafilatura.extract`.
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import timezone
 from email.utils import parsedate_to_datetime
 
 import feedparser

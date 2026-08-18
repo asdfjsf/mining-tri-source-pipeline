@@ -73,26 +73,38 @@ Response: `intent`（解析出的 source/commodity/market/时间窗/关键词）
 ### `GET /health` · `GET /stats` · `GET /docs`
 存活检查、分源计数、Swagger 交互文档。
 
+## Current corpus (this build)
+
+| Source | Site | Records | Window |
+|---|---|---:|---|
+| news | mining.com | 222 | 近 30+ 天（2026-07-14 → 2026-08-17） |
+| policy | regcc.cn + mnr.gov.cn | 61 | 深历史 + 近期（官网发布频率天然有限，见 DATA_NOTES §1/§5） |
+| price | eastmoney(主) / sina(备) | 1430 | 约 90–230 个交易日，8 条序列 |
+| **合计** | | **1713** | |
+
 ## Evaluation
 
-`eval/ground_truth.jsonl`：20 条问题（news/policy/price 三类混合，含时间窗、品种、市场限定），每条带 `evidence_ids`（入库记录主键）与参考答案。`python -m eval.run_eval` 走与 API 完全相同的代码路径，输出：
+`eval/ground_truth.jsonl`：20 条问题（news/policy/price 三类混合，含时间窗、品种、市场限定），每条带 `evidence_ids`（入库记录主键）与参考答案，锚定真实入库记录（`scripts/build_ground_truth.py` 可再生成）。`python -m eval.run_eval` 走与 API 完全相同的代码路径，实测输出：
 
 | Metric | Definition | Result |
 |---|---|---|
-| recall@5 | gold 证据文档是否落在 top-5 | _见 eval/results.json_ |
-| faithfulness | 回答 token 被证据覆盖的比例（抽取式构造应接近 1） | _见 eval/results.json_ |
-| answer F1 | 与参考答案的词面重合（辅助参考） | _见 eval/results.json_ |
+| recall@5 | gold 证据文档是否落在 top-5 | **95.0%（19/20）** |
+| faithfulness | 回答内容 token 被证据覆盖的比例（抽取式构造应接近 1） | **91.3%** |
+| answer F1 | 与参考答案的词面重合（仅辅助参考） | 0.074 |
+
+说明：唯一 recall miss 为跨语言检索场景（中文问句命中英文 copper 新闻，被相邻的贵金属新闻挤出 top-5）；answer F1 偏低是因为抽取式回答输出的是带引用的多条证据列表，而参考答案是单句，token 精确率被稀释——任务关注的两项指标（recall@5 与 faithfulness）如上。详见 `eval/results.json` 逐题明细。
 
 ## Engineering notes
 
 * **幂等**：记录主键确定性（sha1），存储层 `INSERT OR REPLACE` upsert，重复运行不产生脏数据。
-* **礼貌抓取**：统一 UA、per-host 限速（默认 1s）、指数退避+抖动重试、超时控制（`pipeline/net.py`）。
-* **去重两层**：canonical-URL + SHA1 精确层；MinHash(64)-LSH(16×4) 近似层，跨站转载稿可识别（`pipeline/dedup.py`，纯标准库实现）。
-* **原始留痕**：每次运行全量记录落 `data/raw/*.jsonl`（git-ignore），可离线重放。
+* **混合检索**：价格类问题走结构化通道（序列/日期精确过滤 + 按新到序），文本题走过滤向量检索 + 关键词重排——"最新价"这类嵌入无法区分的语义由结构化层兜底（`serve/retrieval.py`）。
+* **礼貌抓取**：统一 UA、per-host 限速（默认 1s）、指数退避+抖动重试、超时控制（`pipeline/net.py`）；东财被限流时自动回退新浪期货接口。
+* **去重两层**：canonical-URL + SHA1 精确层；MinHash(64)-LSH(16×4) 近似层，跨站转载稿可识别（本次新闻源去重命中 66 条）。价格条按（序列,日期）精确键，不走文本去重层（相邻同价 K 线标题相同会误杀）。
+* **原始留痕**：每次运行全量记录落 `data/raw/*.jsonl`（git-ignore），支持 `python -m pipeline.cli replay --archive <file>` 离线重放。
 * **配置驱动**：站点/栏目/行情 secid/限速/窗口全部在 `config/sources.yaml`，采集器零硬编码。
 * **测试**：去重、清洗、意图解析、指标、schema、存储层共 35 个单测全绿；`ruff` lint 通过。
 * **数据源偏差**：S&P RSS 403、DISR 网络阻断、上海钢联付费墙等处理方式与证据见 `DATA_NOTES.md §1/§7`。
 
 ## Environment verified on
 
-Windows 10 (19045) · Python 3.12.7 · onnxruntime 1.19.2（1.29 在该机型存在 DLL 初始化问题，已在 pyproject 固定版本）
+Windows 10 (19045) · Python 3.12.7 · onnxruntime 1.19.2（1.29 在该机型存在 DLL 初始化问题，已在 pyproject 固定版本）· ONNX 单线程推理（该机型多线程段错误）· 模型下载经 gitee/hf-mirror 镜像自动回退

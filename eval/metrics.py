@@ -11,6 +11,20 @@ import re
 _CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 _WORD_RE = re.compile(r"[a-z0-9]+(?:\.[0-9]+)?")
 
+# Fixed template markers emitted by the answer synthesizer. Faithfulness is a
+# content-grounding metric, so this boilerplate (which is ours, not the
+# sources') is stripped before token comparison.
+_BOILERPLATE_RE = re.compile(
+    r"(针对|“|”|检索到以下最相关信息|共\s*\d+\s*条|按相关度排序|摘要|链接|未检索到相关内容"
+    r"|请尝试更换关键词或放宽时间范围|近\s*\d+\s*天相关金属价格|数据来源|入库时间见各条目"
+    r"|注|LME 为综合|3个月|延时价格|国内为对应主力合约结算口径|\[\d+\])"
+)
+
+
+def _content_tokens(text: str) -> list[str]:
+    text = _BOILERPLATE_RE.sub(" ", text or "")
+    return tokenize(text)
+
 
 def tokenize(text: str) -> list[str]:
     text = (text or "").lower()
@@ -39,12 +53,13 @@ def recall_at_k(retrieved_ids: list[str], evidence_ids: list[str], k: int = 5) -
 
 
 def faithfulness(answer: str, evidences: list[str]) -> float:
-    """Fraction of answer tokens grounded in the retrieved evidence texts.
+    """Fraction of answer *content* tokens grounded in the retrieved evidence.
 
-    Answers are extractive by construction, so this should be close to 1.0;
-    template boilerplate (labels like '摘要：') is the only non-evidence part.
+    Template boilerplate is stripped from the answer side (see _BOILERPLATE_RE);
+    evidence tokens are used as-is. Answers are extractive by construction,
+    so this should be close to 1.0.
     """
-    ans_toks = tokenize(answer)
+    ans_toks = _content_tokens(answer)
     ev_toks = set()
     for ev in evidences:
         ev_toks.update(tokenize(ev))

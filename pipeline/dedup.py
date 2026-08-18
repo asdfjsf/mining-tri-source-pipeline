@@ -72,10 +72,10 @@ class MinHash:
         self.values = tuple(sig)
 
     @staticmethod
-    def similarity(x: "MinHash", y: "MinHash") -> float:
+    def similarity(x: MinHash, y: MinHash) -> float:
         if len(x.values) != len(y.values):
             raise ValueError("signature length mismatch")
-        same = sum(1 for a, b in zip(x.values, y.values) if a == b)
+        same = sum(1 for a, b in zip(x.values, y.values, strict=True) if a == b)
         return same / len(x.values)
 
 

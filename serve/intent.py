@@ -113,7 +113,9 @@ def window_start_ts(days: int | None, explicit_date: str | None, now: datetime |
     if explicit_date:
         try:
             d = datetime.strptime(explicit_date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-            return d.timestamp()
+            # CN exchange bars store trading-date midnight as UTC+8 (= prev day 16:00Z);
+            # shift the bound back so same-trading-day bars are included.
+            return (d - timedelta(hours=8)).timestamp()
         except ValueError:
             return None
     if days:

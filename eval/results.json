@@ -1,0 +1,332 @@
+{
+  "num_questions": 20,
+  "recall@5": 0.95,
+  "faithfulness": 0.9132,
+  "answer_f1": 0.0739,
+  "details": [
+    {
+      "question": "韩国和嘉能可最近达成了什么铜供应协议？",
+      "recall_hit": true,
+      "faithfulness": 0.928,
+      "answer_f1": 0.062,
+      "top1": "Korea taps Glencore for copper supply with $1B loan deal",
+      "intent": {
+        "source": null,
+        "commodity": "copper",
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "韩国和嘉能可最近达成了什么铜供应协议？"
+      }
+    },
+    {
+      "question": "OceanaGold收购Ausgold的交易金额大概是多少？",
+      "recall_hit": true,
+      "faithfulness": 0.909,
+      "answer_f1": 0.039,
+      "top1": "OceanaGold expands to Australia with $553M Ausgold buy",
+      "intent": {
+        "source": null,
+        "commodity": null,
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [
+          "收购"
+        ],
+        "raw_question": "OceanaGold收购Ausgold的交易金额大概是多少？"
+      }
+    },
+    {
+      "question": "最近有什么关于铜价接近历史高位的新闻报道？",
+      "recall_hit": false,
+      "faithfulness": 0.882,
+      "answer_f1": 0.052,
+      "top1": "Silver price jumps 5%, gold attracts bargain hunters above $4,000",
+      "intent": {
+        "source": "news",
+        "commodity": "copper",
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "最近有什么关于铜价接近历史高位的新闻报道？"
+      }
+    },
+    {
+      "question": "美国稀土磁体生产方面有什么新动作？",
+      "recall_hit": true,
+      "faithfulness": 0.953,
+      "answer_f1": 0.056,
+      "top1": "American rare Earths, Novex to boost US magnet production",
+      "intent": {
+        "source": null,
+        "commodity": "rare earth",
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "美国稀土磁体生产方面有什么新动作？"
+      }
+    },
+    {
+      "question": "Equinox Gold的South Railroad项目有什么进展？",
+      "recall_hit": true,
+      "faithfulness": 0.912,
+      "answer_f1": 0.045,
+      "top1": "Equinox Gold gains key federal permit for South Railroad, kicks off early works",
+      "intent": {
+        "source": null,
+        "commodity": null,
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "Equinox Gold的South Railroad项目有什么进展？"
+      }
+    },
+    {
+      "question": "最近有关于Simandou项目的评论吗？",
+      "recall_hit": true,
+      "faithfulness": 0.969,
+      "answer_f1": 0.04,
+      "top1": "Op-Ed: What’s all the fuss over Simandou?",
+      "intent": {
+        "source": null,
+        "commodity": null,
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "最近有关于Simandou项目的评论吗？"
+      }
+    },
+    {
+      "question": "AngloGold Ashanti最近有什么收购动作？",
+      "recall_hit": true,
+      "faithfulness": 0.905,
+      "answer_f1": 0.018,
+      "top1": "AngloGold Ashanti in $42M deal to double Thesis stake",
+      "intent": {
+        "source": null,
+        "commodity": null,
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [
+          "收购"
+        ],
+        "raw_question": "AngloGold Ashanti最近有什么收购动作？"
+      }
+    },
+    {
+      "question": "湖南最近侦破的非法盗采稀土案情况如何？",
+      "recall_hit": true,
+      "faithfulness": 0.975,
+      "answer_f1": 0.085,
+      "top1": "共盗采稀土矿50余吨,涉案总价值约160万!湖南侦破特大非法盗采稀土案:团伙在山口设瞭望哨,配对讲机通风报信,反侦查意识极强",
+      "intent": {
+        "source": null,
+        "commodity": "rare earth",
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "湖南最近侦破的非法盗采稀土案情况如何？"
+      }
+    },
+    {
+      "question": "2022年稀土开采和冶炼分离总量控制指标是哪个部门发布的？",
+      "recall_hit": true,
+      "faithfulness": 0.988,
+      "answer_f1": 0.072,
+      "top1": "自然资源部发布《关于下达2022年度稀土矿钨矿开采总量控制指标的通知》",
+      "intent": {
+        "source": null,
+        "commodity": "rare earth",
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "2022年稀土开采和冶炼分离总量控制指标是哪个部门发布的？"
+      }
+    },
+    {
+      "question": "我国矿业绿色转型发展的最新表述是什么？",
+      "recall_hit": true,
+      "faithfulness": 0.984,
+      "answer_f1": 0.04,
+      "top1": "我国深入推进矿业绿色转型发展",
+      "intent": {
+        "source": null,
+        "commodity": null,
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "我国矿业绿色转型发展的最新表述是什么？"
+      }
+    },
+    {
+      "question": "深地探测与矿产领域最近有什么实验室活动？",
+      "recall_hit": true,
+      "faithfulness": 0.972,
+      "answer_f1": 0.071,
+      "top1": "深地探测与矿产勘查全国重点实验室召开科技贡献奖颁奖大会",
+      "intent": {
+        "source": null,
+        "commodity": null,
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "深地探测与矿产领域最近有什么实验室活动？"
+      }
+    },
+    {
+      "question": "中国电科在稀土永磁材料上有什么进展？",
+      "recall_hit": true,
+      "faithfulness": 0.973,
+      "answer_f1": 0.073,
+      "top1": "中国电科9所研制高矫顽力低重稀土钕铁硼永磁材料",
+      "intent": {
+        "source": null,
+        "commodity": "rare earth",
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "中国电科在稀土永磁材料上有什么进展？"
+      }
+    },
+    {
+      "question": "自然资源部和中国气象局联合发布了什么颜色的地质灾害预警？",
+      "recall_hit": true,
+      "faithfulness": 0.989,
+      "answer_f1": 0.049,
+      "top1": "自然资源部对北京启动地质灾害防御IV级响应",
+      "intent": {
+        "source": null,
+        "commodity": null,
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "自然资源部和中国气象局联合发布了什么颜色的地质灾害预警？"
+      }
+    },
+    {
+      "question": "最新一个交易日LME铜的收盘价是多少？",
+      "recall_hit": true,
+      "faithfulness": 0.849,
+      "answer_f1": 0.106,
+      "top1": "伦敦铜 2026-08-18 收盘价 14094 USD/t",
+      "intent": {
+        "source": "price",
+        "commodity": "copper",
+        "market": "LME",
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "最新一个交易日LME铜的收盘价是多少？"
+      }
+    },
+    {
+      "question": "沪铜主力合约最新收盘价大概多少？",
+      "recall_hit": true,
+      "faithfulness": 0.839,
+      "answer_f1": 0.11,
+      "top1": "沪铜 2026-08-17 收盘价 109540 CNY/t",
+      "intent": {
+        "source": "price",
+        "commodity": "copper",
+        "market": "SHFE",
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "沪铜主力合约最新收盘价大概多少？"
+      }
+    },
+    {
+      "question": "碳酸锂期货最近的价格是多少？",
+      "recall_hit": true,
+      "faithfulness": 0.849,
+      "answer_f1": 0.106,
+      "top1": "碳酸锂 2026-08-17 收盘价 152860 CNY/t",
+      "intent": {
+        "source": "price",
+        "commodity": "lithium",
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "碳酸锂期货最近的价格是多少？"
+      }
+    },
+    {
+      "question": "铁矿石期货最新收盘价是多少？",
+      "recall_hit": true,
+      "faithfulness": 0.849,
+      "answer_f1": 0.131,
+      "top1": "铁矿石 2026-08-17 收盘价 721.5 CNY/t",
+      "intent": {
+        "source": "price",
+        "commodity": "iron ore",
+        "market": null,
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "铁矿石期货最新收盘价是多少？"
+      }
+    },
+    {
+      "question": "伦敦锌最新价格如何？",
+      "recall_hit": true,
+      "faithfulness": 0.849,
+      "answer_f1": 0.106,
+      "top1": "伦敦锌 2026-08-18 收盘价 3737 USD/t",
+      "intent": {
+        "source": "price",
+        "commodity": "zinc",
+        "market": "LME",
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "伦敦锌最新价格如何？"
+      }
+    },
+    {
+      "question": "沪镍最近的价格水平？",
+      "recall_hit": true,
+      "faithfulness": 0.839,
+      "answer_f1": 0.11,
+      "top1": "沪镍 2026-08-17 收盘价 128710 CNY/t",
+      "intent": {
+        "source": "price",
+        "commodity": "nickel",
+        "market": "SHFE",
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "沪镍最近的价格水平？"
+      }
+    },
+    {
+      "question": "伦敦镍最新收盘价是多少？",
+      "recall_hit": true,
+      "faithfulness": 0.849,
+      "answer_f1": 0.106,
+      "top1": "伦敦镍 2026-08-14 收盘价 16810 USD/t",
+      "intent": {
+        "source": "price",
+        "commodity": "nickel",
+        "market": "LME",
+        "days": null,
+        "explicit_date": null,
+        "keywords": [],
+        "raw_question": "伦敦镍最新收盘价是多少？"
+      }
+    }
+  ]
+}

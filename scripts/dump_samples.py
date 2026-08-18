@@ -30,19 +30,14 @@ def main() -> int:
         vcfg,
     )
     for kind in ("news", "policy", "price"):
-        res = store.col.get(where={"source": kind}, include=["metadatas"], limit=10000)
-        print(f"\n===== {kind}: {len(res['ids'])} records =====")
-        rows = sorted(
-            zip(res["ids"], res["metadatas"]),
-            key=lambda x: x[1].get("published_ts", 0),
-            reverse=True,
-        )
-        for _id, meta in rows[: args.n]:
-            print(f"{_id[:12]}  {(meta.get('published_at') or '')[:10]}  {meta.get('title', '')[:80]}")
+        rows = store.get_rows(where={"source": kind})
+        print(f"\n===== {kind}: {len(rows)} records =====")
+        for row in rows[: args.n]:
+            print(f"{row['id'][:12]}  {(row.get('published_at') or '')[:10]}  {(row.get('title') or '')[:80]}")
         if kind == "price":
             series: dict[str, int] = {}
-            for _, meta in rows:
-                key = f"{meta.get('market')}/{meta.get('commodity')}"
+            for row in rows:
+                key = f"{row.get('market')}/{row.get('commodity')}"
                 series[key] = series.get(key, 0) + 1
             print("series counts:", series)
     return 0

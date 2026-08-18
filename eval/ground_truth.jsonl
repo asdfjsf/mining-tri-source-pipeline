@@ -1,0 +1,20 @@
+{"id": "gt01", "source": "news", "question": "韩国和嘉能可最近达成了什么铜供应协议？", "evidence_ids": ["d33f72eca3bab52119113da5b2df9bdef0327097"], "reference_answer": "韩国与嘉能可（Glencore）达成约10亿美元贷款的铜供应协议。"}
+{"id": "gt02", "source": "news", "question": "OceanaGold收购Ausgold的交易金额大概是多少？", "evidence_ids": ["e0cb4e9a97bdc6cbe790d632a018daa195800b2e"], "reference_answer": "OceanaGold以约5.53亿澳元收购澳大利亚的Ausgold，扩展其澳洲业务。"}
+{"id": "gt03", "source": "news", "question": "最近有什么关于铜价接近历史高位的新闻报道？", "evidence_ids": ["d15752b093366e54a6b6a75bf9a92e7d0eb21c68"], "reference_answer": "有报道称铜价维持在接近纪录高位的水平，伦敦金属交易所仓库出现竞标大战。"}
+{"id": "gt04", "source": "news", "question": "美国稀土磁体生产方面有什么新动作？", "evidence_ids": ["ce3d66d4893424ee0288ff48704992b26921cc32"], "reference_answer": "American Rare Earths与Novex合作，计划扩大美国本土磁体生产。"}
+{"id": "gt05", "source": "news", "question": "Equinox Gold的South Railroad项目有什么进展？", "evidence_ids": ["eadc7ffb95ed6ae6707c69facde01c6ca2636ac1"], "reference_answer": "Equinox Gold获得South Railroad项目的关键联邦许可，并启动早期工程。"}
+{"id": "gt06", "source": "news", "question": "最近有关于Simandou项目的评论吗？", "evidence_ids": ["fe168f6ea7335adf3b3662d4209d5f9c955fa41f"], "reference_answer": "有评论文章讨论西芒杜（Simandou）铁矿项目引发的争议与关注。"}
+{"id": "gt07", "source": "news", "question": "AngloGold Ashanti最近有什么收购动作？", "evidence_ids": ["b50f89373b8969ac3e7f1696d145784b96743fd8"], "reference_answer": "AngloGold Ashanti达成约4200万美元交易，将其在Thesis项目的权益翻倍。"}
+{"id": "gt08", "source": "policy", "question": "湖南最近侦破的非法盗采稀土案情况如何？", "evidence_ids": ["e7f1da65d0af0d520b549d2b53dd4af7d98d7cd9"], "reference_answer": "湖南侦破特大非法盗采稀土案，盗采稀土矿50余吨，涉案总价值约160万元。"}
+{"id": "gt09", "source": "policy", "question": "2022年稀土开采和冶炼分离总量控制指标是哪个部门发布的？", "evidence_ids": ["61875deadffff383af8973401ce80307ad470afc"], "reference_answer": "由工业和信息化部、自然资源部发布2022年第二批稀土开采、冶炼分离总量控制指标通知。"}
+{"id": "gt10", "source": "policy", "question": "我国矿业绿色转型发展的最新表述是什么？", "evidence_ids": ["dee7102cd276bcae1ad0e2d11eb2834a8d6520a4"], "reference_answer": "相关报道指出我国正深入推进矿业绿色转型发展。"}
+{"id": "gt11", "source": "policy", "question": "深地探测与矿产领域最近有什么实验室活动？", "evidence_ids": ["9d5346aed31497cfbffd03a69d145c56497c33be"], "reference_answer": "深地探测与矿产勘查全国重点实验室召开科技贡献奖颁奖大会。"}
+{"id": "gt12", "source": "policy", "question": "中国电科在稀土永磁材料上有什么进展？", "evidence_ids": ["39c8b5d61b5b5bcaf60d27578f7ea5c52de40092"], "reference_answer": "中国电科9所研制出高矫顽力低重稀土钕铁硼永磁材料。"}
+{"id": "gt13", "source": "policy", "question": "自然资源部和中国气象局联合发布了什么颜色的地质灾害预警？", "evidence_ids": ["b00578b3a3e92e87225ef736bf77256a9670bf9c"], "reference_answer": "自然资源部与中国气象局联合发布地质灾害橙色预警。"}
+{"id": "gt14", "source": "price", "question": "最新一个交易日LME铜的收盘价是多少？", "evidence_ids": ["f771058c257a9818a7a0ec447cd8af12ea029768"], "reference_answer": "2026-08-18 LME市场copper收盘价14094USD/t。"}
+{"id": "gt15", "source": "price", "question": "沪铜主力合约最新收盘价大概多少？", "evidence_ids": ["6be9b6ca197e603c1721bd9e4a72e427e8ddec4b"], "reference_answer": "2026-08-17 SHFE市场copper收盘价109540CNY/t。"}
+{"id": "gt16", "source": "price", "question": "碳酸锂期货最近的价格是多少？", "evidence_ids": ["b8fa5daebbf2421c896f9c0c39a5e44336301c41"], "reference_answer": "2026-08-17 GFEX市场lithium收盘价152860CNY/t。"}
+{"id": "gt17", "source": "price", "question": "铁矿石期货最新收盘价是多少？", "evidence_ids": ["c455fdb7d8a66938ede036ad38069bae977e2613"], "reference_answer": "2026-08-17 DCE市场iron ore收盘价721.5CNY/t。"}
+{"id": "gt18", "source": "price", "question": "伦敦锌最新价格如何？", "evidence_ids": ["270a3950914c65928da6a65fd3e5364834bf0953"], "reference_answer": "2026-08-18 LME市场zinc收盘价3737USD/t。"}
+{"id": "gt19", "source": "price", "question": "沪镍最近的价格水平？", "evidence_ids": ["86b2cbc801643614a8da2cdc5ce95dfaf797f314"], "reference_answer": "2026-08-17 SHFE市场nickel收盘价128710CNY/t。"}
+{"id": "gt20", "source": "price", "question": "伦敦镍最新收盘价是多少？", "evidence_ids": ["7048448d278c175cb4b9627aa445305f290a472a"], "reference_answer": "2026-08-14 LME市场nickel收盘价16810USD/t。"}

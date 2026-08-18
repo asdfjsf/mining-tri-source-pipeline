@@ -78,8 +78,6 @@ def synthesize_text_answer(intent: Intent, results: list[dict]) -> str:
 
 
 def synthesize(intent: Intent, results: list[dict], price_rows: list[dict] | None = None) -> str:
-    if intent.source in ("news", "policy"):
-        return synthesize_text_answer(intent, results)
-    if intent.source == "price" or (price_rows and intent.commodity):
-        return synthesize_price_answer(intent, price_rows or [])
+    if intent.source == "price" and price_rows:
+        return synthesize_price_answer(intent, price_rows)
     return synthesize_text_answer(intent, results)

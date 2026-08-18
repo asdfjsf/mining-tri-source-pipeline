@@ -41,7 +41,7 @@ class Record(BaseModel):
             raise ValueError(f"invalid source kind: {v}")
         return v
 
-    def ensure_id(self) -> "Record":
+    def ensure_id(self) -> Record:
         """Deterministic primary key: sha1 over source_site + url (+date for price bars)."""
         if not self.id:
             key = f"{self.source_site}|{self.url}"

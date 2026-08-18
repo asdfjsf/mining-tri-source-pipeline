@@ -4,7 +4,8 @@ from pipeline.models import Record
 def test_ensure_id_deterministic_and_unique():
     r1 = Record(source="news", source_site="mining.com", url="https://mining.com/a", title="t")
     r2 = Record(source="news", source_site="mining.com", url="https://mining.com/a", title="t")
-    r1.ensure_id(); r2.ensure_id()
+    r1.ensure_id()
+    r2.ensure_id()
     assert r1.id == r2.id and len(r1.id) == 40
 
 
@@ -13,7 +14,8 @@ def test_price_id_includes_date_and_series():
                meta={"date": "2026-08-17", "series": "109.LCPT"})
     b = Record(source="price", source_site="eastmoney", url="u", title="t",
                meta={"date": "2026-08-18", "series": "109.LCPT"})
-    a.ensure_id(); b.ensure_id()
+    a.ensure_id()
+    b.ensure_id()
     assert a.id != b.id
 
 

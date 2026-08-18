@@ -52,7 +52,7 @@ def run(gt_path: str, top_k: int = 5) -> dict:
         retrieved_ids = [r["id"] for r in results]
 
         price_rows = None
-        if intent.commodity and intent.source in (None, "price"):
+        if intent.source == "price":
             price_rows = fetch_price_series(store, intent)
             if intent.days:
                 ts = window_start_ts(intent.days, intent.explicit_date)
@@ -61,7 +61,9 @@ def run(gt_path: str, top_k: int = 5) -> dict:
         answer = synthesize(intent, results, price_rows)
 
         rec = recall_at_k(retrieved_ids, evidence_ids, k=top_k)
-        evid_texts = [r["snippet"] for r in results] + [r.get("document", "") for r in results]
+        evid_texts = [
+            f"{r.get('title', '')} {r.get('url', '')} {r.get('snippet', '')}" for r in results
+        ]
         faith = faithfulness(answer, evid_texts)
         f1 = answer_f1(answer, row.get("reference_answer", ""))
         recalls.append(rec)

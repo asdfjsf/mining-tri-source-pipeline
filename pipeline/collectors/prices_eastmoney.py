@@ -15,7 +15,9 @@ natural-language sentence so queries like "最近铜价怎么样" can hit it.
 
 from __future__ import annotations
 
+import json
 import logging
+import re
 from datetime import datetime, timezone
 
 from ..models import Record
@@ -42,12 +44,39 @@ class EastmoneyPriceCollector(Collector):
         records: list[Record] = []
         for secid, meta in self.series.items():
             bars = self._fetch_kline(secid)
+            if not bars and meta.get("sina_symbol"):
+                log.info("[eastmoney] %s empty; falling back to sina (%s)", secid, meta["sina_symbol"])
+                bars = self._fetch_kline_sina(meta["sina_symbol"])
             for bar in bars:
                 rec = self._bar_to_record(secid, meta, bar)
                 if rec is not None:
                     records.append(rec)
-            log.info("[eastmoney] %s -> %d bars", secid, len(bars))
+            log.info("[price] %s -> %d bars", secid, len(bars))
         return records
+
+    def _fetch_kline_sina(self, symbol: str) -> list[str]:
+        """Fallback: Sina futures daily kline (domestic contracts).
+
+        Returns bars normalised to the eastmoney CSV shape:
+        date,open,close,high,low,volume,amount
+        """
+        url = (
+            "https://stock2.finance.sina.com.cn/futures/api/jsonp.php/"
+            f"var%20t=/InnerFuturesNewService.getDailyKLine?symbol={symbol}"
+        )
+        resp = self.net.get(url, headers={"Referer": "https://finance.sina.com.cn"})
+        if resp is None:
+            return []
+        m = re.search(r"\((\[.*\])\)", resp.text, re.S)
+        if not m:
+            log.warning("[sina] unparsable kline payload for %s", symbol)
+            return []
+        try:
+            rows = json.loads(m.group(1))
+        except ValueError:
+            log.warning("[sina] bad JSON for %s", symbol)
+            return []
+        return [f"{r['d']},{r['o']},{r['c']},{r['h']},{r['l']},{r.get('v', 0)},0" for r in rows]
 
     def _fetch_kline(self, secid: str) -> list[str]:
         params = {
@@ -60,9 +89,9 @@ class EastmoneyPriceCollector(Collector):
             "fields1": _FIELDS1,
             "fields2": _FIELDS2,
         }
-        resp = self.net.session.get(self.kline_url, params=params, timeout=30)
-        if resp.status_code != 200:
-            log.warning("[eastmoney] HTTP %s for %s", resp.status_code, secid)
+        resp = self.net.get(self.kline_url, params=params)
+        if resp is None:
+            log.warning("[eastmoney] giving up on %s after retries", secid)
             return []
         try:
             data = resp.json().get("data") or {}

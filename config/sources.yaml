@@ -15,7 +15,7 @@ run:
   price_history_days: 90
   # Cap of records persisted per source for this build (protects embed time).
   # Sized so all ~780 price bars across six series fit without truncation.
-  max_records_per_source: 800
+  max_records_per_source: 1500
 
 http:
   timeout_sec: 30
@@ -72,10 +72,14 @@ sources:
       kline_url: "https://push2his.eastmoney.com/api/qt/stock/kline/get"
       ut: "fa5fd1943c7b386f172d6893dbfba10b"
       # secid -> canonical commodity metadata
+      # eastmoney secid is primary; sina_symbol is the fallback exchange feed
+      # used automatically when the primary returns nothing (rate-limited etc.)
       series:
         "109.LCPT": { commodity: "copper",  market: "LME",  name_cn: "伦敦铜", unit: "USD/t" }
         "109.LZNT": { commodity: "zinc",    market: "LME",  name_cn: "伦敦锌", unit: "USD/t" }
         "109.LNKT": { commodity: "nickel",  market: "LME",  name_cn: "伦敦镍", unit: "USD/t" }
-        "113.cu2609": { commodity: "copper", market: "SHFE", name_cn: "沪铜", unit: "CNY/t" }
-        "225.lc2609": { commodity: "lithium", market: "GFEX", name_cn: "碳酸锂", unit: "CNY/t" }
-        "114.i2609": { commodity: "iron ore", market: "DCE", name_cn: "铁矿石", unit: "CNY/t" }
+        "113.cu2609": { commodity: "copper", market: "SHFE", name_cn: "沪铜", unit: "CNY/t", sina_symbol: "cu2609" }
+        "113.zn2609": { commodity: "zinc",   market: "SHFE", name_cn: "沪锌", unit: "CNY/t", sina_symbol: "zn2609" }
+        "113.ni2609": { commodity: "nickel", market: "SHFE", name_cn: "沪镍", unit: "CNY/t", sina_symbol: "ni2609" }
+        "225.lc2609": { commodity: "lithium", market: "GFEX", name_cn: "碳酸锂", unit: "CNY/t", sina_symbol: "lc2609" }
+        "114.i2609": { commodity: "iron ore", market: "DCE", name_cn: "铁矿石", unit: "CNY/t", sina_symbol: "i2609" }

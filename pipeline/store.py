@@ -76,12 +76,15 @@ def _compile_where(where: dict | None) -> tuple[str, list]:
             args: list = []
             for op, operand in val.items():
                 if op == "$gte":
-                    ops.append(f"{field} >= ?"); args.append(operand)
+                    ops.append(f"{field} >= ?")
+                    args.append(operand)
                 elif op == "$lte":
-                    ops.append(f"{field} <= ?"); args.append(operand)
+                    ops.append(f"{field} <= ?")
+                    args.append(operand)
                 elif op == "$in":
                     marks = ",".join("?" for _ in operand)
-                    ops.append(f"{field} IN ({marks})"); args.extend(operand)
+                    ops.append(f"{field} IN ({marks})")
+                    args.extend(operand)
                 else:
                     raise ValueError(f"unsupported operator: {op}")
             return "(" + " AND ".join(ops) + ")", args
@@ -166,7 +169,7 @@ class VectorStore:
                 log.info("[store] embedding batch %d-%d / %d", i, i + len(chunk), len(records))
                 vectors = self.ef(texts)
                 rows = []
-                for r, vec in zip(chunk, vectors):
+                for r, vec in zip(chunk, vectors, strict=True):
                     md = r.search_metadata()
                     blob = np.asarray(vec, dtype="float32").tobytes()
                     rows.append((
@@ -204,7 +207,7 @@ class VectorStore:
             sql += f" LIMIT {int(limit)}"
         cur = self.con.execute(sql, args)
         names = [d[0] for d in cur.description]
-        return [dict(zip(names, row)) for row in cur.fetchall()]
+        return [dict(zip(names, row, strict=True)) for row in cur.fetchall()]
 
     def query(self, text: str, n_results: int = 5, where: dict | None = None) -> list[dict]:
         if self.index is None or self.index.ntotal == 0:
@@ -227,7 +230,7 @@ class VectorStore:
         out: list[dict] = []
         names = [d[1] for d in self.con.execute("PRAGMA table_info(records)")]
         names_no_vec = [n for n in names if n != "vector"]
-        for sim, pos in zip(sims[0], positions[0]):
+        for sim, pos in zip(sims[0], positions[0], strict=True):
             if pos < 0 or pos >= len(self._rowids):
                 continue
             rid = self._rowids[pos]
@@ -238,7 +241,7 @@ class VectorStore:
             ).fetchone()
             if row is None:
                 continue
-            meta = dict(zip(names_no_vec, row))
+            meta = dict(zip(names_no_vec, row, strict=True))
             doc = meta.pop("document")
             out.append(
                 {
