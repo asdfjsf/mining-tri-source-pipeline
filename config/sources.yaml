@@ -42,7 +42,7 @@ sources:
     mining_rss:
       enabled: true
       feed_url: "https://www.mining.com/feed/"
-      max_pages: 4            # 36 items/page -> ~144 candidates
+      max_pages: 7            # 36 items/page -> ~252 candidates, covers 30+ days
       fetch_full_text: true
       max_full_text: 260
   policy:

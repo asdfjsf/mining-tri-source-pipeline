@@ -32,6 +32,7 @@ class EastmoneyPriceCollector(Collector):
     name = "price.eastmoney"
 
     def __init__(self, cfg: dict, net: Net, history_days: int = 90) -> None:
+        self.net = net
         self.kline_url = cfg["kline_url"]
         self.ut = cfg.get("ut", "")
         self.series: dict[str, dict] = cfg.get("series", {})
