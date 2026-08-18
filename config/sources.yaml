@@ -1,0 +1,75 @@
+# Tri-source aggregation configuration.
+#
+# The three logical sources map to the task brief:
+#   news    -> mining.com RSS (full text fetched per article)
+#   policy  -> China Rare Earth Group (regcc.cn) + Ministry of Natural Resources (mnr.gov.cn)
+#   price   -> Eastmoney kline API (LME Cu/Zn/Ni, SHFE/GFEX lithium carbonate, DCE iron ore)
+#
+# Every collector emits normalised `Record` objects (see pipeline/models.py)
+# which are cleaned, deduplicated, embedded and written into ChromaDB.
+
+run:
+  # Rolling window (days) used when a source supports date filtering.
+  window_days: 30
+  # Extra history (days) pulled for price series so trends can be computed.
+  price_history_days: 90
+  # Cap of records persisted per source for this build (protects embed time).
+  max_records_per_source: 400
+
+http:
+  timeout_sec: 30
+  retries: 3
+  backoff_base_sec: 2.0
+  # Polite crawl delay between consecutive page fetches for the same host.
+  crawl_delay_sec: 1.0
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+
+vector:
+  # FastEmbed (ONNX) multilingual model -> no external API key required.
+  model: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  collection: "mining_tri_source"
+  # Fallback HuggingFace mirror for CN networks (used automatically if the
+  # hub is unreachable). Can be overridden with HF_ENDPOINT.
+  hf_mirror: "https://hf-mirror.com"
+  batch_size: 64
+
+paths:
+  data_dir: "data"
+  chroma_dir: "data/chroma"
+
+sources:
+  news:
+    mining_rss:
+      enabled: true
+      feed_url: "https://www.mining.com/feed/"
+      max_pages: 4            # 36 items/page -> ~144 candidates
+      fetch_full_text: true
+      max_full_text: 260
+  policy:
+    regcc:
+      enabled: true
+      base_url: "https://www.regcc.cn/zgxtjt/"
+      # category slug -> human label (news centre / announcements)
+      categories:
+        cydt: "产业动态"
+        hsgg: "公司公告"
+        gsxw: "公司新闻"
+      max_pages_per_category: 3
+    mnr:
+      enabled: true
+      list_url: "https://www.mnr.gov.cn/dt/ywbb/"
+      keyword_filter: ["稀土", "矿产", "矿业", "锂", "铜", "镍", "锌", "铁矿", "资源"]
+      max_pages: 6
+  price:
+    eastmoney:
+      enabled: true
+      kline_url: "https://push2his.eastmoney.com/api/qt/stock/kline/get"
+      ut: "fa5fd1943c7b386f172d6893dbfba10b"
+      # secid -> canonical commodity metadata
+      series:
+        "109.LCPT": { commodity: "copper",  market: "LME",  name_cn: "伦敦铜", unit: "USD/t" }
+        "109.LZNT": { commodity: "zinc",    market: "LME",  name_cn: "伦敦锌", unit: "USD/t" }
+        "109.LNKT": { commodity: "nickel",  market: "LME",  name_cn: "伦敦镍", unit: "USD/t" }
+        "113.cu2609": { commodity: "copper", market: "SHFE", name_cn: "沪铜", unit: "CNY/t" }
+        "225.lc2609": { commodity: "lithium", market: "GFEX", name_cn: "碳酸锂", unit: "CNY/t" }
+        "114.i2609": { commodity: "iron ore", market: "DCE", name_cn: "铁矿石", unit: "CNY/t" }

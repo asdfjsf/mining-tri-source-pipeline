@@ -1,0 +1,1 @@
+"""FastAPI query service package."""
