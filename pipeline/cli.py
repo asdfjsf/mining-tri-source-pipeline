@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
         cfg = load_config()
         vcfg = cfg.get("vector", {})
         store = VectorStore(
-            str(project_root() / cfg.get("paths", {}).get("chroma_dir", "data/chroma")),
+            str(project_root() / cfg.get("paths", {}).get("store_dir", "data/store")),
             vcfg.get("collection", "mining_tri_source"),
             vcfg,
         )

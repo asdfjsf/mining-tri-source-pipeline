@@ -77,9 +77,13 @@ Counters are reported at the end of every run (`dedup_stats` in the ingest summa
 
 ## 6. Embeddings & index
 
-* Model: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` via **FastEmbed (ONNX)** — fully local, zh+en multilingual, no API key.
-* Index: ChromaDB persistent collection, cosine space, HNSW. Embedding input = `title + content[:1200]`; price bars are rendered as rich natural-language sentences so semantic price queries hit them.
-* If the HuggingFace hub is unreachable the loader transparently retries via `hf-mirror.com` (see `pipeline/embed.py`).
+* Model: `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` via **FastEmbed (ONNX, quantised)** — fully local, zh+en multilingual, no API key.
+* Index: **FAISS `IndexFlatIP` over L2-normalised vectors = exact cosine similarity**, paired with a **SQLite** metadata table (`pipeline/store.py`). At ~10³ documents exact search is <10ms and removes ANN recall loss from the evaluation entirely.
+* Filtering (`source` / `commodity` / `market` / `published_ts >= …` and `$and` combinations) is compiled to whitelisted SQL by `_compile_where` — the same dict shape ChromaDB uses, so query code stays portable.
+* Embedding input = `title + content[:1200]`; price bars are rendered as rich natural-language sentences so semantic price queries hit them. Vectors are persisted as BLOBs in SQLite; the FAISS index rebuilds from them on load (single embedding pass, idempotent).
+* Model download is mirror-aware: official HuggingFace hub is probed first; on CN networks it falls back through `hf-api.gitee.com` then `hf-mirror.com` (see `pipeline/embed.py`). Override with `HF_ENDPOINT`.
+* Windows note: `onnxruntime` is pinned to 1.19.2 (1.29 fails DLL init on some Win10 builds) and ONNX inference runs single-threaded (`vector.threads: 1`) because multi-threaded inference segfaults on this test machine.
+* Why not ChromaDB: its 1.5.x rust core segfaulted repeatedly on this Windows machine (verified across fresh/corrupt stores and minimal reproducers); FAISS+SQLite uses long-lived components with prebuilt wheels.
 
 ## 7. Known limitations (honest list)
 

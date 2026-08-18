@@ -1,0 +1,101 @@
+12:09:18 ERROR   pipeline.ingest | [ingest] collector price.eastmoney crashed; continuing
+Traceback (most recent call last):
+  File "C:\Users\EDY\Python312\Lib\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\http\client.py", line 1428, in getresponse
+    response.begin()
+  File "C:\Users\EDY\Python312\Lib\http\client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\http\client.py", line 300, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\EDY\Python312\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\site-packages\urllib3\connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\site-packages\urllib3\util\retry.py", line 498, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\EDY\Python312\Lib\site-packages\urllib3\connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\site-packages\urllib3\connectionpool.py", line 534, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\site-packages\urllib3\connection.py", line 571, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\http\client.py", line 1428, in getresponse
+    response.begin()
+  File "C:\Users\EDY\Python312\Lib\http\client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\http\client.py", line 300, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\EDY\.qwenworkcn\workspace\msy1m6ihuixkqp4j\mining-data-pipeline\pipeline\ingest.py", line 134, in ingest
+    recs = c.collect()
+           ^^^^^^^^^^^
+  File "C:\Users\EDY\.qwenworkcn\workspace\msy1m6ihuixkqp4j\mining-data-pipeline\pipeline\collectors\prices_eastmoney.py", line 44, in collect
+    bars = self._fetch_kline(secid)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\.qwenworkcn\workspace\msy1m6ihuixkqp4j\mining-data-pipeline\pipeline\collectors\prices_eastmoney.py", line 63, in _fetch_kline
+    resp = self.net.session.get(self.kline_url, params=params, timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\site-packages\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\EDY\Python312\Lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+12:09:18 INFO    pipeline.ingest | [ingest] archived 0 records -> C:\Users\EDY\.qwenworkcn\workspace\msy1m6ihuixkqp4j\mining-data-pipeline\data\raw\ingest_price_20260818T040918Z.jsonl
+12:09:18 INFO    faiss.loader | Loading faiss with AVX2 support.
+12:09:18 INFO    faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+12:09:18 INFO    faiss.loader | Loading faiss.
+12:09:18 INFO    faiss.loader | Successfully loaded faiss.
+12:09:18 INFO    pipeline.ingest | [ingest] done: {'collected': 0, 'kept_after_dedup': 0, 'stored': 0, 'dedup_stats': {'seen': 0, 'exact_url': 0, 'exact_content': 0, 'near_dup': 0}, 'by_source': {'news': 188, 'policy': 61, 'price': 400}, 'total_in_store': 649, 'archive': 'C:\\Users\\EDY\\.qwenworkcn\\workspace\\msy1m6ihuixkqp4j\\mining-data-pipeline\\data\\raw\\ingest_price_20260818T040918Z.jsonl'}
+{
+  "collected": 0,
+  "kept_after_dedup": 0,
+  "stored": 0,
+  "dedup_stats": {
+    "seen": 0,
+    "exact_url": 0,
+    "exact_content": 0,
+    "near_dup": 0
+  },
+  "by_source": {
+    "news": 188,
+    "policy": 61,
+    "price": 400
+  },
+  "total_in_store": 649,
+  "archive": "C:\\Users\\EDY\\.qwenworkcn\\workspace\\msy1m6ihuixkqp4j\\mining-data-pipeline\\data\\raw\\ingest_price_20260818T040918Z.jsonl"
+}

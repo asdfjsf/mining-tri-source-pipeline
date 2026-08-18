@@ -30,7 +30,7 @@ def get_store() -> VectorStore:
     if _STORE is None:
         vcfg = _CFG.get("vector", {})
         _STORE = VectorStore(
-            str(project_root() / _CFG.get("paths", {}).get("chroma_dir", "data/chroma")),
+            str(project_root() / _CFG.get("paths", {}).get("store_dir", "data/store")),
             vcfg.get("collection", "mining_tri_source"),
             vcfg,
         )

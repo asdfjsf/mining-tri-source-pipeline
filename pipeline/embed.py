@@ -48,10 +48,12 @@ def _hub_reachable(timeout: float = 5.0) -> bool:
         return False
 
 
-def _build_model(model_name: str):
+def _build_model(model_name: str, threads: int = 1):
     from fastembed import TextEmbedding
 
-    model = TextEmbedding(model_name=model_name)
+    # threads=1 by default: onnxruntime multi-threaded inference segfaults on
+    # some Windows 10 builds; raise it via config on verified machines.
+    model = TextEmbedding(model_name=model_name, threads=threads)
     # force download + warm-up eagerly so endpoint problems fail fast here
     list(model.embed(["warmup"]))
     return model
@@ -71,7 +73,7 @@ def _candidate_endpoints(hf_mirror) -> list[str]:
     return cands
 
 
-def _load_model(model_name: str, hf_mirror):
+def _load_model(model_name: str, hf_mirror, threads: int = 1):
     global _MODEL
     with _LOCK:
         if _MODEL is not None:
@@ -81,7 +83,7 @@ def _load_model(model_name: str, hf_mirror):
             try:
                 log.info("[embed] loading %s via %s", model_name, endpoint)
                 _apply_endpoint(endpoint)
-                _MODEL = _build_model(model_name)
+                _MODEL = _build_model(model_name, threads)
                 return _MODEL
             except Exception as exc:  # noqa: BLE001 - try next mirror
                 log.warning("[embed] endpoint %s failed: %s", endpoint, exc)
@@ -89,8 +91,8 @@ def _load_model(model_name: str, hf_mirror):
         raise RuntimeError(f"all embedding endpoints failed; last error: {last_exc}")
 
 
-def embed_texts(texts: list[str], model_name: str, hf_mirror, batch_size: int = 64) -> list[list[float]]:
-    model = _load_model(model_name, hf_mirror)
+def embed_texts(texts: list[str], model_name: str, hf_mirror, batch_size: int = 64, threads: int = 1) -> list[list[float]]:
+    model = _load_model(model_name, hf_mirror, threads)
     out: list[list[float]] = []
     for i in range(0, len(texts), batch_size):
         chunk = texts[i : i + batch_size]
@@ -101,10 +103,11 @@ def embed_texts(texts: list[str], model_name: str, hf_mirror, batch_size: int = 
 class FastEmbedFunction:
     """ChromaDB-compatible embedding function wrapping FastEmbed."""
 
-    def __init__(self, model_name: str, hf_mirror, batch_size: int = 64) -> None:
+    def __init__(self, model_name: str, hf_mirror, batch_size: int = 64, threads: int = 1) -> None:
         self.model_name = model_name
         self.hf_mirror = hf_mirror
         self.batch_size = batch_size
+        self.threads = threads
 
     def __call__(self, input: list[str]) -> list[list[float]]:  # noqa: A002 - chroma API
-        return embed_texts(input, self.model_name, self.hf_mirror, self.batch_size)
+        return embed_texts(input, self.model_name, self.hf_mirror, self.batch_size, self.threads)

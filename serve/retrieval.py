@@ -78,11 +78,8 @@ def fetch_price_series(store: VectorStore, intent: Intent, limit: int = 400) -> 
         conds.append({"market": intent.market})
     where = conds[0] if len(conds) == 1 else {"$and": conds}
     try:
-        res = store.col.get(where=where, include=["metadatas"])
+        rows = store.get_rows(where=where, limit=limit)
     except Exception:
         return []
-    rows = []
-    for _id, meta in zip(res["ids"], res["metadatas"]):
-        rows.append({"id": _id, **(meta or {})})
     rows.sort(key=lambda r: (r.get("published_ts", 0), r.get("market", "")), reverse=True)
     return rows[:limit]

@@ -1,0 +1,41 @@
+12:05:46 INFO    pipeline.ingest | [replay] loaded 649 records from data/raw/ingest_all_20260818T032852Z.jsonl
+12:06:29 INFO    pipeline.ingest | [ingest] archived 649 records -> C:\Users\EDY\.qwenworkcn\workspace\msy1m6ihuixkqp4j\mining-data-pipeline\data\raw\replay_20260818T040629Z.jsonl
+12:06:29 INFO    faiss.loader | Loading faiss with AVX2 support.
+12:06:29 INFO    faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+12:06:29 INFO    faiss.loader | Loading faiss.
+12:06:29 INFO    faiss.loader | Successfully loaded faiss.
+12:06:29 INFO    pipeline.store | [store] embedding batch 0-64 / 649
+12:06:34 INFO    pipeline.embed | [embed] loading sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 via https://hf-api.gitee.com
+C:\Users\EDY\.qwenworkcn\workspace\msy1m6ihuixkqp4j\mining-data-pipeline\pipeline\embed.py:56: UserWarning: The model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 now uses mean pooling instead of CLS embedding. In order to preserve the previous behaviour, consider either pinning fastembed version to 0.5.1 or using `add_custom_model` functionality.
+  model = TextEmbedding(model_name=model_name, threads=threads)
+12:06:54 INFO    pipeline.store | [store] embedding batch 64-128 / 649
+12:07:09 INFO    pipeline.store | [store] embedding batch 128-192 / 649
+12:07:24 INFO    pipeline.store | [store] embedding batch 192-256 / 649
+12:07:39 INFO    pipeline.store | [store] embedding batch 256-320 / 649
+12:07:48 INFO    pipeline.store | [store] embedding batch 320-384 / 649
+12:07:57 INFO    pipeline.store | [store] embedding batch 384-448 / 649
+12:08:06 INFO    pipeline.store | [store] embedding batch 448-512 / 649
+12:08:14 INFO    pipeline.store | [store] embedding batch 512-576 / 649
+12:08:25 INFO    pipeline.store | [store] embedding batch 576-640 / 649
+12:08:34 INFO    pipeline.store | [store] embedding batch 640-649 / 649
+12:08:35 INFO    pipeline.store | [store] rebuilding index over 649 vectors
+12:08:35 INFO    pipeline.ingest | [ingest] done: {'collected': 649, 'kept_after_dedup': 649, 'stored': 649, 'dedup_stats': {'seen': 649, 'exact_url': 0, 'exact_content': 0, 'near_dup': 0}, 'by_source': {'news': 188, 'policy': 61, 'price': 400}, 'total_in_store': 649, 'archive': 'C:\\Users\\EDY\\.qwenworkcn\\workspace\\msy1m6ihuixkqp4j\\mining-data-pipeline\\data\\raw\\replay_20260818T040629Z.jsonl'}
+{
+  "collected": 649,
+  "kept_after_dedup": 649,
+  "stored": 649,
+  "dedup_stats": {
+    "seen": 649,
+    "exact_url": 0,
+    "exact_content": 0,
+    "near_dup": 0
+  },
+  "by_source": {
+    "news": 188,
+    "policy": 61,
+    "price": 400
+  },
+  "total_in_store": 649,
+  "archive": "C:\\Users\\EDY\\.qwenworkcn\\workspace\\msy1m6ihuixkqp4j\\mining-data-pipeline\\data\\raw\\replay_20260818T040629Z.jsonl"
+}

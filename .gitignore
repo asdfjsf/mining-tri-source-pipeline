@@ -6,7 +6,7 @@ __pycache__/
 venv/
 
 # Data artifacts (large, regenerable)
-data/chroma/
+data/store/
 data/raw/
 
 # Tooling caches

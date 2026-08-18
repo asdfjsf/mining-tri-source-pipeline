@@ -35,10 +35,13 @@ vector:
     - "https://hf-api.gitee.com"
     - "https://hf-mirror.com"
   batch_size: 64
+  # ONNX inference threads. Keep 1: multi-threaded onnxruntime segfaults on some
+  # Windows 10 builds; increase only on verified environments.
+  threads: 1
 
 paths:
   data_dir: "data"
-  chroma_dir: "data/chroma"
+  store_dir: "data/store"
 
 sources:
   news:
