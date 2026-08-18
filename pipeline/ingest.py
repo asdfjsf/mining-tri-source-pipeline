@@ -56,22 +56,10 @@ def build_collectors(cfg: dict, source_filter: str) -> list:
     return collectors
 
 
-def ingest(source_filter: str = "all", config_path: str | None = None) -> dict:
-    cfg = load_config(Path(config_path) if config_path else None)
+def _dedup_and_store(all_records: list[Record], cfg: dict, tag: str) -> dict:
     run = cfg.get("run", {})
     max_per_source = int(run.get("max_records_per_source", 400))
     data_dir = str(project_root() / cfg.get("paths", {}).get("data_dir", "data"))
-
-    collectors = build_collectors(cfg, source_filter)
-    all_records: list[Record] = []
-    for c in collectors:
-        try:
-            recs = c.collect()
-        except Exception:  # noqa: BLE001 - one failing source must not kill the run
-            log.exception("[ingest] collector %s crashed; continuing", c.name)
-            recs = []
-        # dedup happens within + across sources
-        all_records.extend(recs)
 
     # --- dedup ---
     index = DedupIndex()
@@ -97,7 +85,7 @@ def ingest(source_filter: str = "all", config_path: str | None = None) -> dict:
         capped.extend(recs[:max_per_source])
 
     # --- archive raw ---
-    archive_path = archive_records(capped, data_dir, f"ingest_{source_filter}")
+    archive_path = archive_records(capped, data_dir, tag)
     log.info("[ingest] archived %d records -> %s", len(capped), archive_path)
 
     # --- embed + store ---
@@ -119,3 +107,33 @@ def ingest(source_filter: str = "all", config_path: str | None = None) -> dict:
     }
     log.info("[ingest] done: %s", summary)
     return summary
+
+
+def replay(archive_path: str, config_path: str | None = None) -> dict:
+    """Offline replay: load records from a raw JSONL archive (written by a
+    previous run) and push them through dedup + embed + store. No network."""
+    import json
+
+    cfg = load_config(Path(config_path) if config_path else None)
+    records: list[Record] = []
+    with open(archive_path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                records.append(Record(**json.loads(line)))
+    log.info("[replay] loaded %d records from %s", len(records), archive_path)
+    return _dedup_and_store(records, cfg, "replay")
+
+
+def ingest(source_filter: str = "all", config_path: str | None = None) -> dict:
+    cfg = load_config(Path(config_path) if config_path else None)
+    collectors = build_collectors(cfg, source_filter)
+    all_records: list[Record] = []
+    for c in collectors:
+        try:
+            recs = c.collect()
+        except Exception:  # noqa: BLE001 - one failing source must not kill the run
+            log.exception("[ingest] collector %s crashed; continuing", c.name)
+            recs = []
+        all_records.extend(recs)
+    return _dedup_and_store(all_records, cfg, f"ingest_{source_filter}")

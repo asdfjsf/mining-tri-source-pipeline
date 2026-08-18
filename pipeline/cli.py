@@ -36,6 +36,10 @@ def main(argv: list[str] | None = None) -> int:
     p_ingest.add_argument("--source", choices=["all", "news", "policy", "price"], default="all")
     p_ingest.add_argument("--config", default=None)
 
+    p_replay = sub.add_parser("replay", help="offline re-ingest from a raw JSONL archive")
+    p_replay.add_argument("--archive", required=True)
+    p_replay.add_argument("--config", default=None)
+
     sub.add_parser("stats", help="show vector store counts")
 
     args = parser.parse_args(argv)
@@ -43,6 +47,13 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "ingest":
         summary = ingest(args.source, args.config)
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.cmd == "replay":
+        from .ingest import replay
+
+        summary = replay(args.archive, args.config)
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 0
 

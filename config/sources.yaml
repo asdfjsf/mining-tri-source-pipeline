@@ -14,7 +14,8 @@ run:
   # Extra history (days) pulled for price series so trends can be computed.
   price_history_days: 90
   # Cap of records persisted per source for this build (protects embed time).
-  max_records_per_source: 400
+  # Sized so all ~780 price bars across six series fit without truncation.
+  max_records_per_source: 800
 
 http:
   timeout_sec: 30
@@ -28,9 +29,11 @@ vector:
   # FastEmbed (ONNX) multilingual model -> no external API key required.
   model: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
   collection: "mining_tri_source"
-  # Fallback HuggingFace mirror for CN networks (used automatically if the
-  # hub is unreachable). Can be overridden with HF_ENDPOINT.
-  hf_mirror: "https://hf-mirror.com"
+  # Fallback HuggingFace mirrors for CN networks, tried in order when the
+  # official hub is unreachable. Can be overridden with the HF_ENDPOINT env var.
+  hf_mirror:
+    - "https://hf-api.gitee.com"
+    - "https://hf-mirror.com"
   batch_size: 64
 
 paths:
@@ -42,7 +45,7 @@ sources:
     mining_rss:
       enabled: true
       feed_url: "https://www.mining.com/feed/"
-      max_pages: 7            # 36 items/page -> ~252 candidates, covers 30+ days
+      max_pages: 8            # 36 items/page -> ~288 candidates, covers 30+ days
       fetch_full_text: true
       max_full_text: 260
   policy:
